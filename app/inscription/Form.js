@@ -7,6 +7,7 @@ export default function Form({ price, validity }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [method, setMethod] = useState('cash');
+  const [type, setType] = useState('professional');
   const amount = `${price.toLocaleString('fr-FR')} FCFA`;
 
   const METHODS = [
@@ -43,6 +44,23 @@ export default function Form({ price, validity }) {
         <input name="phone" type="tel" placeholder="+221 77 123 45 67" required />
         <label>E-mail</label>
         <input name="email" type="email" />
+
+        <label>Vous êtes *</label>
+        <div className="methods">
+          {[['professional', 'Professionnel'], ['student', 'Étudiant']].map(([v, l]) => (
+            <label key={v} className={`method ${type === v ? 'on' : ''}`}>
+              <input type="radio" name="member_type" value={v} checked={type === v} onChange={() => setType(v)} />
+              {l}
+            </label>
+          ))}
+        </div>
+        {type === 'student' && (
+          <>
+            <label>Numéro de carte d'étudiant *</label>
+            <input name="student_number" required={type === 'student'} placeholder="ex : 20230123" />
+          </>
+        )}
+
         <label>Photo d'identité * (JPG ou PNG, 4 Mo max)</label>
         <input name="photo" type="file" accept="image/jpeg,image/png" required />
 
