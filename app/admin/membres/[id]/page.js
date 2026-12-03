@@ -48,6 +48,7 @@ export default async function MembreDetail({ params, searchParams }) {
         <div>
           <div className="panel">
             <h2>Informations</h2>
+            <p className="sub">Profil : {m.member_type === 'student' ? `Étudiant · carte d'étudiant n° ${m.student_number || '—'}` : 'Professionnel'}</p>
             <form action={updateMember} className="fgrid">
               <input type="hidden" name="id" value={m.id} />
               {photo ? <img className="thumb" src={photo} alt="" /> : <div className="thumb empty-thumb">Pas de photo</div>}
