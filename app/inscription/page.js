@@ -5,5 +5,5 @@ export const metadata = { title: 'Demander ma carte – SMEC' };
 
 export default async function Inscription() {
   const site = await getSite();
-  return <Form price={site.price} validity={validityShort(site)} />;
+  return <Form prices={{ professional: site.price, student: site.priceStudent }} validity={validityShort(site)} />;
 }

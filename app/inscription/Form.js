@@ -2,12 +2,13 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function Form({ price, validity }) {
+export default function Form({ prices, validity }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [method, setMethod] = useState('cash');
   const [type, setType] = useState('professional');
+  const price = type === 'student' ? prices.student : prices.professional;
   const amount = `${price.toLocaleString('fr-FR')} FCFA`;
 
   const METHODS = [
