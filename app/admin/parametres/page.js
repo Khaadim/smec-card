@@ -41,7 +41,8 @@ export default async function Parametres({ searchParams }) {
             <div className="panel">
               <h2>Carte de membre</h2>
               <div className="fgrid">
-                <label>Prix de la carte (FCFA)<input name="price" type="number" min="0" max="1000000" defaultValue={site.price} required /></label>
+                <label>Prix de la carte professionnel (FCFA)<input name="price" type="number" min="0" max="1000000" defaultValue={site.price} required /></label>
+                <label>Prix de la carte étudiant (FCFA)<input name="priceStudent" type="number" min="0" max="1000000" defaultValue={site.priceStudent} required /></label>
                 <label>Durée de validité
                   <select name="validityMode" defaultValue={site.validityMode}>
                     <option value="end_of_year">Jusqu'au 31 décembre de l'année d'émission</option>
