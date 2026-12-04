@@ -20,7 +20,7 @@ export default async function Aide() {
       </details>
       <details>
         <summary>Combien coûte la carte et combien de temps est-elle valable ?</summary>
-        <p>La carte coûte {site.price.toLocaleString('fr-FR')} FCFA. Validité : {validityLabel(site)}.</p>
+        <p>La carte coûte {site.price.toLocaleString('fr-FR')} FCFA pour un professionnel et {site.priceStudent.toLocaleString('fr-FR')} FCFA pour un étudiant. Validité : {validityLabel(site)}.</p>
       </details>
       <details>
         <summary>J'ai payé, mais ma carte n'est pas active.</summary>
