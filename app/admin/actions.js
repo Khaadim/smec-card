@@ -271,7 +271,9 @@ export async function saveSettings(formData) {
   const t = (k, max = 200) => String(formData.get(k) || '').trim().slice(0, max);
 
   const price = parseInt(String(formData.get('price') || ''), 10);
-  if (!Number.isFinite(price) || price < 0 || price > 1000000) fail(BACK, 'Prix invalide (entre 0 et 1 000 000 FCFA).');
+  if (!Number.isFinite(price) || price < 0 || price > 1000000) fail(BACK, 'Prix professionnel invalide (entre 0 et 1 000 000 FCFA).');
+  const priceStudent = parseInt(String(formData.get('priceStudent') || ''), 10);
+  if (!Number.isFinite(priceStudent) || priceStudent < 0 || priceStudent > 1000000) fail(BACK, 'Prix étudiant invalide (entre 0 et 1 000 000 FCFA).');
 
   const email = t('email');
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail(BACK, 'E-mail invalide.');
@@ -306,7 +308,7 @@ export async function saveSettings(formData) {
   }
 
   const data = {
-    price, tagline: t('tagline', 250), motto: t('motto', 150), email, whatsapp, ...links,
+    price, priceStudent, tagline: t('tagline', 250), motto: t('motto', 150), email, whatsapp, ...links,
     waveNumber: t('waveNumber', 30), orangeNumber: t('orangeNumber', 30), cashPlace: t('cashPlace', 150),
     validityMode, validityMonths: Number.isFinite(validityMonths) ? validityMonths : 12,
     cardPrefix, cardDigits, cardIncludeYear, siteUrl,
@@ -315,7 +317,7 @@ export async function saveSettings(formData) {
   const { error } = await admin().from('app_settings').upsert({ id: 1, data, updated_at: new Date().toISOString(), updated_by: me.id });
   if (error) fail(BACK, "Enregistrement impossible : la table des paramètres n'existe peut-être pas encore (exécutez le script settings.sql dans Supabase).");
 
-  await admin().from('audit_log').insert({ admin_id: me.id, action: 'update_settings', details: { price } });
+  await admin().from('audit_log').insert({ admin_id: me.id, action: 'update_settings', details: { price, priceStudent } });
   revalidateTag('settings');
   refresh();
   redirect(`${BACK}?ok=1`);
