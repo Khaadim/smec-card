@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site } from '@/lib/site';
+import { getSite } from '@/lib/settings';
 
 const STEPS = [
   ['1', 'Inscrivez-vous', 'Remplissez le formulaire avec votre photo.'],
@@ -14,7 +14,14 @@ const WHY = [
   ['Écologique', 'Moins de papier, moins d’impression.'],
 ];
 
-export default function Accueil() {
+export const metadata = {
+  title: 'SMEC – Carte de membre numérique | School of Medicine English Club',
+  description: 'Demandez votre carte de membre numérique SMEC : paiement en espèces, Wave ou Orange Money, carte avec QR code, vérification instantanée.',
+  alternates: { canonical: '/' },
+};
+
+export default async function Accueil() {
+  const site = await getSite();
   return (
     <>
       <section className="bleed hero">
@@ -24,7 +31,7 @@ export default function Accueil() {
           <p className="motto">{site.motto}</p>
           <p className="lead">Simple · Rapide · Sécurisée. Obtenez votre carte SMEC en quelques minutes et gardez-la toujours avec vous.</p>
           <div className="hero-btns">
-            <Link className="cta" href="/inscription">Demander ma carte</Link>
+            <Link className="cta" href="/inscription">Demander ma carte – dès {Math.min(site.price, site.priceStudent).toLocaleString('fr-FR')} FCFA</Link>
             <Link className="cta ghost" href="/aide">Comment ça marche ?</Link>
           </div>
         </div>
