@@ -43,7 +43,7 @@ export async function POST(req) {
   if (e2) return Response.json({ error: 'Erreur lors de la création de la carte.' }, { status: 500 });
 
   const { data: payment } = await sb.from('payments')
-    .insert({ member_id: member.id, card_id: card.id, amount: site.price, method: mode === 'simulation' ? 'simulation' : method }).select().single();
+    .insert({ member_id: member.id, card_id: card.id, amount: memberType === 'student' ? site.priceStudent : site.price, method: mode === 'simulation' ? 'simulation' : method }).select().single();
 
   if (mode === 'simulation') {
     await sb.from('payments').update({ status: 'paid', paid_at: new Date().toISOString() }).eq('id', payment.id);
