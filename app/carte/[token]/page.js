@@ -5,11 +5,12 @@ import { getSite } from '@/lib/settings';
 import Brand from '../../Brand';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Ma carte SMEC', robots: { index: false, follow: false } };
 
 const btn = { display: 'block', padding: '12px', borderRadius: 10, background: '#1d5fd1', color: '#fff', fontWeight: 700, textDecoration: 'none', textAlign: 'center' };
 
-function instructions(method, site) {
-  const amount = `${site.price.toLocaleString('fr-FR')} FCFA`;
+function instructions(method, site, amountValue) {
+  const amount = `${Number(amountValue ?? site.price).toLocaleString('fr-FR')} FCFA`;
   if (method === 'wave') return site.waveNumber ? `Envoyez ${amount} par Wave au ${site.waveNumber}.` : `Envoyez ${amount} par Wave. L'équipe SMEC vous communiquera le numéro.`;
   if (method === 'orange_money') return site.orangeNumber ? `Envoyez ${amount} par Orange Money au ${site.orangeNumber}.` : `Envoyez ${amount} par Orange Money. L'équipe SMEC vous communiquera le numéro.`;
   return `Remettez ${amount} en espèces à l'équipe SMEC${site.cashPlace ? ` (${site.cashPlace})` : ''}.`;
@@ -48,7 +49,7 @@ export default async function CardPage({ params }) {
           <b>Paiement en attente de confirmation</b>
           <p>Montant : {pending.amount.toLocaleString('fr-FR')} FCFA · Mode : {METHOD_LABELS[pending.method] || pending.method}</p>
           <p>Référence : <b>{pending.id.slice(0, 6).toUpperCase()}</b> (à indiquer avec votre paiement)</p>
-          <p>{instructions(pending.method, site)}</p>
+          <p>{instructions(pending.method, site, pending.amount)}</p>
           <p>Votre carte sera activée dès que l'équipe SMEC aura confirmé le paiement. <b>Conservez cette page</b> (ajoutez-la à vos favoris) : actualisez-la ensuite pour voir votre carte.</p>
         </div>
       )}
