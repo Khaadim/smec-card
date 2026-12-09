@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getAdmin } from '@/lib/auth';
 import { createMember } from '../../actions';
+import PhotoPicker from '../../../PhotoPicker';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +23,7 @@ export default async function NouveauMembre({ searchParams }) {
           <label>Nom *<input name="last_name" required /></label>
           <label>Téléphone *<input name="phone" type="tel" placeholder="+221 77 123 45 67" required /></label>
           <label>E-mail<input name="email" type="email" /></label>
-          <label>Photo (JPG ou PNG, 4 Mo max)<input name="photo" type="file" accept="image/jpeg,image/png" /></label>
+          <PhotoPicker label="Photo (facultative)" />
           <div className="two-cols">
             <label>Montant payé (FCFA)<input name="amount" type="number" min="0" defaultValue="1000" /></label>
             <label>Mode de paiement
