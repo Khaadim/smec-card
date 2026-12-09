@@ -96,3 +96,49 @@
   .adm .brand .brand-lock small { display:none; } .adm .me .mode { display:none; }
   .adm .foot { margin:28px -16px -16px; }
 }
+
+/* ---- Tableau de bord (mise en page professionnelle) ---- */
+.dash { display:flex; flex-direction:column; gap:20px; }
+.dash-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; padding-bottom:4px; }
+.dash-date { margin:0 0 4px; font-size:12px; text-transform:capitalize; letter-spacing:.3px; color:#5b6b88; }
+.dash-head h1 { margin:0 0 4px; font-size:28px; font-weight:800; }
+.dash-head .sub { margin:0; }
+.dash-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.dash-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:10px; border:1px solid #1d5fd1; background:#fff; color:#1d5fd1; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; }
+.dash-btn.solid { background:#1d5fd1; color:#fff; }
+.dash-btn.ghost { background:#fff; color:#1d5fd1; }
+.dash-btn.sm { padding:7px 12px; font-size:13px; }
+.adm .dash-btn:hover { filter:brightness(.97); }
+.dash-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.dash-kpi { background:#fff; border-radius:16px; padding:18px; display:flex; gap:14px; align-items:flex-start; box-shadow:0 1px 3px #0a2a5e0f, 0 4px 16px #0a2a5e0a; border:1px solid #eef2f9; }
+.dash-kpi-ic { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex-shrink:0; }
+.dash-kpi-ic.blue { background:#e3eeff; color:#1d5fd1; }
+.dash-kpi-ic.green { background:#dff5e8; color:#1e9e4f; }
+.dash-kpi-ic.orange { background:#fff0d9; color:#e08a00; }
+.dash-kpi-ic.teal { background:#dcf3f5; color:#16899a; }
+.dash-kpi-body { display:flex; flex-direction:column; min-width:0; }
+.dash-kpi-label { font-size:12px; font-weight:700; color:#5b6b88; text-transform:uppercase; letter-spacing:.4px; }
+.dash-kpi-value { font-size:26px; font-weight:800; color:#0a2a5e; line-height:1.2; margin:2px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dash-kpi-hint { font-size:12px; color:#8a97b0; }
+.dash-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:20px; align-items:start; }
+.dash-card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 1px 3px #0a2a5e0f, 0 4px 16px #0a2a5e0a; border:1px solid #eef2f9; min-width:0; }
+.dash-card-head { margin-bottom:14px; }
+.dash-card-head h2 { margin:0 0 4px; font-size:17px; color:#0a2a5e; display:flex; align-items:center; gap:8px; }
+.dash-card-head.row { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.dash-card-head.row h2 { margin:0; }
+.dash-card-head .sub { margin:0; font-size:13px; }
+.dash-count { background:#d64545; color:#fff; font-size:12px; padding:2px 9px; border-radius:99px; }
+.dash-alert { border-left:4px solid #e08a00; }
+.dash-link { color:#1d5fd1; font-weight:600; text-decoration:none; }
+.dash-link:hover { text-decoration:underline; }
+.dash-card table th { background:#f7f9fd; }
+.dash-card th:first-child, .dash-card td:first-child { padding-left:8px; }
+.mono { font-variant-numeric:tabular-nums; font-size:13px; color:#33466b; }
+.dash-stack { display:flex; height:14px; border-radius:99px; overflow:hidden; background:#e9eff9; margin:6px 0 16px; }
+.dash-stack i { display:block; height:100%; transition:width .4s; }
+.dash-legend { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+.dash-legend li { display:grid; grid-template-columns:12px 1fr auto; gap:10px; align-items:center; font-size:14px; color:#33466b; }
+.dash-legend .dot { width:10px; height:10px; border-radius:50%; }
+.dash-legend b { font-size:15px; color:#0a2a5e; }
+@media (max-width:1100px) { .dash-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .dash-grid { grid-template-columns:1fr; } }
+@media (max-width:600px) { .dash-kpis { grid-template-columns:1fr; } .dash-head h1 { font-size:24px; } .dash-actions { width:100%; } .dash-btn { flex:1; justify-content:center; } }
