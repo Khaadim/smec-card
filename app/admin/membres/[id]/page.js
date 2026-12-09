@@ -6,6 +6,7 @@ import { updateMember, deleteMember, changeCardStatus, confirmPayment } from '..
 import { METHOD_LABELS } from '@/lib/site';
 import ConfirmButton from '../../ConfirmButton';
 import CopyButton from '../../CopyButton';
+import PhotoPicker from '../../../PhotoPicker';
 import { waNumber } from '@/lib/phone';
 import { getSite } from '@/lib/settings';
 
@@ -56,7 +57,7 @@ export default async function MembreDetail({ params, searchParams }) {
               <label>Nom *<input name="last_name" defaultValue={m.last_name} required /></label>
               <label>Téléphone *<input name="phone" type="tel" defaultValue={m.phone} required /></label>
               <label>E-mail<input name="email" type="email" defaultValue={m.email || ''} /></label>
-              <label>Changer la photo (JPG ou PNG, 4 Mo max)<input name="photo" type="file" accept="image/jpeg,image/png" /></label>
+              <PhotoPicker label="Changer la photo (facultatif)" />
               <button>Enregistrer les modifications</button>
             </form>
           </div>
