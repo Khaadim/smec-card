@@ -45,31 +45,46 @@ export default async function Dashboard() {
   const max = Math.max(1, rows.length);
 
   const stats = [
-    { label: 'Total membres', value: total ?? 0, icon: 'users', c: 'blue' },
-    { label: 'Paiements validés', value: paid.length, icon: 'check', c: 'green' },
-    { label: 'Paiements en attente', value: pending, icon: 'clock', c: 'orange' },
-    { label: 'Cartes expirées', value: expired, icon: 'alert', c: 'red' },
-    { label: 'Revenus (FCFA)', value: revenue.toLocaleString('fr-FR'), icon: 'trend', c: 'teal' },
+    { label: 'Membres', value: total ?? 0, icon: 'users', c: 'blue', hint: 'inscrits au total' },
+    { label: 'Paiements validés', value: paid.length, icon: 'check', c: 'green', hint: 'encaissés' },
+    { label: 'En attente', value: pending, icon: 'clock', c: 'orange', hint: 'à confirmer' },
+    { label: 'Revenus', value: `${revenue.toLocaleString('fr-FR')} F`, icon: 'trend', c: 'teal', hint: 'FCFA encaissés' },
   ];
+  const today = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
-    <>
-      <h1>Tableau de bord</h1>
-      <p className="sub">Vue d'ensemble de SMEC – School of Medicine English Club</p>
+    <div className="dash">
+      <header className="dash-head">
+        <div>
+          <p className="dash-date">{today}</p>
+          <h1>Tableau de bord</h1>
+          <p className="sub">Vue d'ensemble de SMEC – School of Medicine English Club</p>
+        </div>
+        <div className="dash-actions">
+          <Link className="dash-btn solid" href="/admin/membres/nouveau">+ Nouveau membre</Link>
+          <Link className="dash-btn" href="/admin/paiements?s=pending">Paiements à confirmer{pending ? ` (${pending})` : ''}</Link>
+        </div>
+      </header>
 
-      <div className="stats">
-        {stats.map((s) => (
-          <div className="stat" key={s.label}>
-            <div className={`ic ${s.c}`}><Icon name={s.icon} size={22} /></div>
-            <div><b>{s.value}</b><span>{s.label}</span></div>
+      <section className="dash-kpis">
+        {stats.map((k) => (
+          <div className="dash-kpi" key={k.label}>
+            <div className={`dash-kpi-ic ${k.c}`}><Icon name={k.icon} size={20} /></div>
+            <div className="dash-kpi-body">
+              <span className="dash-kpi-label">{k.label}</span>
+              <b className="dash-kpi-value">{k.value}</b>
+              <span className="dash-kpi-hint">{k.hint}</span>
+            </div>
           </div>
         ))}
-      </div>
+      </section>
 
       {linkRequests.length > 0 && (
-        <div className="panel">
-          <h2>Demandes de lien de carte ({linkRequests.length})</h2>
-          <p className="sub">Ces membres ont perdu le lien de leur carte. Envoyez-le sur le numéro enregistré, puis marquez la demande comme traitée.</p>
+        <section className="dash-card dash-alert">
+          <div className="dash-card-head">
+            <h2>Demandes de lien de carte <span className="dash-count">{linkRequests.length}</span></h2>
+            <p className="sub">Membres qui ont perdu le lien de leur carte. Envoyez-le sur le numéro enregistré, puis marquez la demande comme traitée.</p>
+          </div>
           <div className="tablewrap">
             <table>
               <thead><tr><th>Membre</th><th>Téléphone</th><th>Action</th></tr></thead>
@@ -78,13 +93,13 @@ export default async function Dashboard() {
                   const link = `${siteUrl}/carte/${m.cards?.[0]?.token}`;
                   return (
                     <tr key={m.id}>
-                      <td><Link href={`/admin/membres/${m.id}`}>{m.first_name} {m.last_name}</Link></td>
+                      <td><Link className="dash-link" href={`/admin/membres/${m.id}`}>{m.first_name} {m.last_name}</Link></td>
                       <td>{m.phone}</td>
                       <td>
                         <div className="act">
-                          <a className="btnlink sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${waNumber(m.phone)}?text=${encodeURIComponent(`Bonjour ${m.first_name}, voici le lien de votre carte de membre SMEC : ${link}`)}`}>WhatsApp</a>
+                          <a className="dash-btn sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${waNumber(m.phone)}?text=${encodeURIComponent(`Bonjour ${m.first_name}, voici le lien de votre carte de membre SMEC : ${link}`)}`}>WhatsApp</a>
                           <CopyButton label="Copier le lien" text={link} />
-                          <form action={markLinkSent}><input type="hidden" name="member_id" value={m.id} /><button>Marquer traité</button></form>
+                          <form action={markLinkSent}><input type="hidden" name="member_id" value={m.id} /><button className="dash-btn ghost sm">Marquer traité</button></form>
                         </div>
                       </td>
                     </tr>
@@ -93,42 +108,54 @@ export default async function Dashboard() {
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="panel">
-        <h2>Répartition des cartes</h2>
-        <div className="bars">
-          {bars.map(([k, color]) => (
-            <div key={k}>
-              <label>{STATUS_LABELS[k]}</label>
-              <div className="bar"><i style={{ width: `${(count(k) / max) * 100}%`, background: color }} /></div>
-              <em>{count(k)}</em>
-            </div>
-          ))}
-        </div>
-      </div>
+      <div className="dash-grid">
+        <section className="dash-card">
+          <div className="dash-card-head row">
+            <h2>Derniers membres</h2>
+            <Link className="dash-link" href="/admin/membres">Voir tous →</Link>
+          </div>
+          <div className="tablewrap">
+            <table>
+              <thead><tr><th>N° carte</th><th>Nom</th><th>Téléphone</th><th>Statut</th></tr></thead>
+              <tbody>
+                {rows.slice(0, 8).map((r) => (
+                  <tr key={r.id}>
+                    <td className="mono">{r.card_number || '—'}</td>
+                    <td><Link className="dash-link" href={`/admin/membres/${r.member_id}`}>{r.members.first_name} {r.members.last_name}</Link></td>
+                    <td>{r.members.phone}</td>
+                    <td><span className={`pill ${r.st}`}>{STATUS_LABELS[r.st]}</span></td>
+                  </tr>
+                ))}
+                {rows.length === 0 && <tr><td colSpan={4} className="empty">Aucun membre pour le moment.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <div className="panel">
-        <h2>Derniers membres</h2>
-        <div className="tablewrap">
-          <table>
-            <thead><tr><th>N°</th><th>Nom</th><th>Téléphone</th><th>Statut</th></tr></thead>
-            <tbody>
-              {rows.slice(0, 6).map((r) => (
-                <tr key={r.id}>
-                  <td>{r.card_number || '—'}</td>
-                  <td><Link href={`/carte/${r.token}`} target="_blank">{r.members.first_name} {r.members.last_name}</Link></td>
-                  <td>{r.members.phone}</td>
-                  <td><span className={`pill ${r.st}`}>{STATUS_LABELS[r.st]}</span></td>
-                </tr>
-              ))}
-              {rows.length === 0 && <tr><td colSpan={4} className="empty">Aucun membre pour le moment.</td></tr>}
-            </tbody>
-          </table>
-        </div>
-        <p style={{ margin: '14px 0 0' }}><Link className="btnlink" href="/admin/membres">Voir tous les membres</Link></p>
+        <section className="dash-card">
+          <div className="dash-card-head">
+            <h2>Répartition des cartes</h2>
+            <p className="sub">{rows.length} carte(s) au total</p>
+          </div>
+          <div className="dash-stack" aria-hidden="true">
+            {bars.map(([k, color]) => (
+              <i key={k} style={{ width: `${(count(k) / max) * 100}%`, background: color }} />
+            ))}
+          </div>
+          <ul className="dash-legend">
+            {bars.map(([k, color]) => (
+              <li key={k}>
+                <span className="dot" style={{ background: color }} />
+                <span className="lbl">{STATUS_LABELS[k]}</span>
+                <b>{count(k)}</b>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-    </>
+    </div>
   );
 }
