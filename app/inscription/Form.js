@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import PhotoPicker from '../PhotoPicker';
 
 export default function Form({ prices, validity }) {
   const router = useRouter();
@@ -62,8 +63,7 @@ export default function Form({ prices, validity }) {
           </>
         )}
 
-        <label>Photo d'identité * (JPG ou PNG, 4 Mo max)</label>
-        <input name="photo" type="file" accept="image/jpeg,image/png" required />
+        <PhotoPicker />
 
         <label>Comment allez-vous payer ? *</label>
         <div className="methods">
